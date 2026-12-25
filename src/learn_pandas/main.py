@@ -2,6 +2,10 @@ import numpy as np
 import pandas as pd
 
 
+def join_unique_sorted(v: pd.Series) -> str:
+    return "\n".join(sorted(set(v)))
+
+
 def main() -> None:
     df = pd.DataFrame(
         {
@@ -12,9 +16,9 @@ def main() -> None:
         }
     )
 
-    df.groupby("A")[["C", "D"]].sum()
-
     print(df)
+    print("\n" + "=" * 50 + "\n")
+    print(df.groupby("A").agg({"B": join_unique_sorted, "C": "sum", "D": "sum"}))
 
 
 if __name__ == "__main__":
